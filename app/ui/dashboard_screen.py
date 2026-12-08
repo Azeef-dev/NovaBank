@@ -106,8 +106,8 @@ class DashboardScreen(ctk.CTkFrame):
             border_color=theme.BORDER,
             segmented_button_selected_color=theme.PRIMARY,
             segmented_button_selected_hover_color=theme.PRIMARY_HOVER,
-            segmented_button_unselected_color=theme.BORDER,
-            segmented_button_unselected_hover_color="#CBD5E1",
+            segmented_button_unselected_color=theme.MUTED,
+            segmented_button_unselected_hover_color="#475569",
             text_color="white",
         )
         self.tabs.pack(fill="both", expand=True)
@@ -185,7 +185,7 @@ class DashboardScreen(ctk.CTkFrame):
             font=fonts.make(14, "bold"),
             text_color=theme.TEXT,
         ).pack(side="left")
-        primary_button(top, "Refresh", self.refresh_history).configure(width=100, height=34)
+
         refresh = primary_button(top, "Refresh", self.refresh_history)
         refresh.configure(width=100, height=34)
         refresh.pack(side="right")
@@ -272,10 +272,7 @@ class DashboardScreen(ctk.CTkFrame):
     def _run(self, status, action, success_message, entries):
         try:
             new_balance = action()
-        except ValueError as exc:
-            status.error(str(exc))
-            return
-        except BridgeError as exc:
+        except (ValueError, BridgeError) as exc:
             status.error(str(exc))
             return
 
