@@ -1,5 +1,6 @@
 import ctypes
 import sys
+from typing import Literal
 from tkinter import font as tkfont
 
 import customtkinter as ctk
@@ -29,5 +30,5 @@ def family():
     return _family
 
 
-def make(size=13, weight="normal"):
+def make(size=13, weight: Literal["normal", "bold"] = "normal"):
     return ctk.CTkFont(family=_family, size=size, weight=weight)
