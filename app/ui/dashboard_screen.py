@@ -231,6 +231,7 @@ class DashboardScreen(ctk.CTkFrame):
             "balance": ("Balance", 130, "e"),
             "note": ("Note", 200, "w"),
         }
+        
         for key, (title, width, anchor) in headings.items():
             self.tree.heading(key, text=title)
             self.tree.column(key, width=width, anchor=anchor, stretch=(key == "note"))
