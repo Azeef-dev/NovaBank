@@ -1,1 +1,12 @@
-test.exe
+bin/
+data/
+__pycache__/
+*.pyc
+*.dat
+*.exe
+*.dll
+*.c
+*.h
+*.o
+*.7z
+*.zip
